@@ -1,1 +1,2 @@
-import Foolproof.AssumptionsContainConclusion
+import Foolproof.NonNegativeBalance
+import Foolproof.PostPhotoVisibility

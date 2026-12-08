@@ -1,14 +1,14 @@
 /-!
-# 1. The Assumptions Contain the Conclusion
+# Spec: a bank balance never goes negative
 
-The theorem takes the hard part as a hypothesis, and the proof only moves it
-around.
+Failure mode: the assumptions contain the conclusion. The theorem takes the
+hard part as a hypothesis, and the proof only moves it around.
 
-The spec for a bank account is that the balance never goes negative. Below is an
-implementation with a bug, and a theorem about it that Lean accepts anyway.
+Below is an implementation with a bug, and a theorem about it that Lean accepts
+anyway.
 -/
 
-namespace Foolproof.AssumptionsContainConclusion
+namespace Foolproof.NonNegativeBalance
 
 def withdraw (bal amt : Int) : Int :=
   bal - amt   -- bug: no overdraft check
@@ -34,18 +34,4 @@ example : ¬ ∀ b a, 0 ≤ b → 0 ≤ withdraw b a := by
   have := step 0 1 (by decide)
   simp [withdraw] at this
 
-/-!
-The smallest variant is the plain tautology, where the conclusion repeats a
-hypothesis word for word.
--/
-
-structure Feed where
-  posts  : List String
-  photos : List String
-
--- Intent: whoever sees a post also sees its photo.
-theorem post_implies_photo (f : Feed) (id : String) :
-    id ∈ f.posts → id ∈ f.posts :=   -- typo: f.photos
-  fun h => h
-
-end Foolproof.AssumptionsContainConclusion
+end Foolproof.NonNegativeBalance
