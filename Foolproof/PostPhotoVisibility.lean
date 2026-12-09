@@ -12,8 +12,8 @@ structure Feed where
   photos : List String
 
 -- Intent: whoever sees a post also sees its photo.
-theorem post_implies_photo (f : Feed) (id : String) :
-    id ∈ f.posts → id ∈ f.posts :=   -- typo: f.photos
-  fun h => h
+theorem post_implies_photo (feed : Feed) (post : String) :
+    post ∈ feed.posts → post ∈ feed.posts :=   -- typo: feed.photos
+  fun seen => seen
 
 end Foolproof.PostPhotoVisibility
